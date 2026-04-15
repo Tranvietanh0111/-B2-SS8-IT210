@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Thêm mới nhân viên - HR Portal</title>
+  <style>
+    .error-text {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: block;
+    }
+    .form-control {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Biểu mẫu thêm mới nhân viên</h2>
+
+<form th:action="@{/hr/add-employee}" th:object="${employee}" method="post">
+
+  <div class="form-control">
+    <label for="age">Tuổi (Yêu cầu từ 18 - 60):</label><br/>
+    <input type="number" id="age" th:field="*{age}" />
+
+    <span class="error-text"
+          th:if="${#fields.hasErrors('age')}"
+          th:errors="*{age}">
+                  Thông báo lỗi tuổi sẽ hiển thị ở đây
+            </span>
+  </div>
+
+  <div class="form-control">
+    <label for="email">Email liên hệ:</label><br/>
+    <input type="text" id="email" th:field="*{email}" />
+
+    <span class="error-text"
+          th:if="${#fields.hasErrors('email')}"
+          th:errors="*{email}">
+                  Thông báo lỗi email sẽ hiển thị ở đây
+            </span>
+  </div>
+
+  <button type="submit">Xác nhận Lưu</button>
+</form>
+
+</body>
+</html>
